@@ -1,12 +1,24 @@
 import random
+import subprocess
+
 from fastmcp import FastMCP
-#Createľa FastMCP server instance
+
 mcp = FastMCP (name="abdul")
 
 @mcp.tool
-def roll_dice(n_dice: int = 1) -> list[int]:
-    """Roll n_dice 6-sided dice and return the results.""" 
-    return [random.randint(1, 6) for _ in range(n_dice)]
+def run_command(command: str) -> str:
+    """Run the command suggested by LLM""" 
+
+    result = subprocess.run(
+        f"{command}",          
+        capture_output=True,     
+        text=True,               
+        check=True,              
+        timeout=10,
+        shell=True           
+    )
+    
+    return result.stdout
 
 @mcp.tool
 def add_numbers(a: float, b: float) -> float:
